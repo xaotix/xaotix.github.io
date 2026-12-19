@@ -168,7 +168,7 @@ function camAt(y,mx,my,tm){
  cp.lerpVectors(A[1],B[1],e);ct.lerpVectors(A[2],B[2],e);cshift=A[3]+(B[3]-A[3])*e;
  if(i===0&&!reduce){const a=Math.sin(tm*.12)*.35*(1-e);const dx=cp.x,dz=cp.z-ct.z;cp.x=ct.x+dx*Math.cos(a)+dz*Math.sin(a);cp.z=ct.z-dx*Math.sin(a)+dz*Math.cos(a);}
  cp.x+=mx*1.6;cp.y+=-my*1.2;
- if(mob())cshift=0;
+ if(mob()){cshift=0;const d=cp.distanceTo(ct);if(d>45)cp.sub(ct).multiplyScalar(.68).add(ct);}
 }
 // ---------- interação ----------
 const ray=new THREE.Raycaster(),mp=new THREE.Vector2(9,9);let mx=0,my=0,smx=0,smy=0,hov=null,hovProp=null,moved=false,over=false;
