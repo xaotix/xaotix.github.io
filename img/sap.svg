@@ -1,0 +1,2 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60" role="img" aria-label="SAP"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00b8f1"/><stop offset="1" stop-color="#0a6ed1"/></linearGradient></defs>
+<polygon points="0,0 120,0 60,60 0,60" fill="url(#g)"/><text x="8" y="43" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="36" fill="#fff" letter-spacing="-1">SAP</text></svg>
