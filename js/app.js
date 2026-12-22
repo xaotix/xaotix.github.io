@@ -1,3 +1,4 @@
+const pad=n=>String(n).padStart(2,'0');
 import * as THREE from './three.module.min.js';
 // ===== datas e contas (nada fixo: tudo calculado a partir do dia de hoje) =====
 const MED='2008-06-01',DEV='2013-10-01',COD='2006-01-01';
@@ -17,46 +18,48 @@ const repoStats=()=>{const l={};REPOS.forEach(r=>{if(r.l)l[r.l]=(l[r.l]||0)+1;})
 const FACO=[['🔗','Integração SAP','Conexões bidirecionais entre o SAP e os sistemas de projeto e produção (Tekla, SDS, TecnoMetal) com RFC e SAPFEWSELib. ABAP: programas, relatórios e módulos de função.'],['🏗️','Modelagem paramétrica','Motores que lançam e calculam galpões, pórticos, terças e treliças, com desenho em DXF e exportação IFC.'],['⚙️','CAM e fabricação','Leitura e visualização 3D de arquivos CNC/NC1 de perfis, furos e contornos, para ligar o projeto ao chão de fábrica.'],['🖥️','Desktop','Plataformas de gestão em C#/.NET (WPF, WinForms): orçamento, planejamento de produção, propostas e notas fiscais.'],['🌐','Web e mobile','ASP.NET, JavaScript, React e React Native, APIs REST em .NET Core e editor de IFC na web.'],['🗄️','Dados','Modelagem e administração de MySQL e Oracle, SQLite, MongoDB e integrações com DBF.'],['🤖','IA e automação','Motor de IA com ponte MCP para modelos GPT e Gemini dentro dos sistemas, e automações de rotina.'],['🛠️','Infraestrutura','Servidores Windows com IIS e Linux com nginx, painel de controle próprio e serviços automatizados.']];
 const STACK=[['Linguagens','C#,VB,C++,ABAP,JavaScript,TypeScript,Python,PHP,SQL,PowerShell,AutoLISP,Assembly (MASM)'],['Plataformas','.NET Framework / .NET 8+,WPF,WinForms,ASP.NET,React,React Native,Firebase,OpenCV,MCP / LLMs,REST APIs'],['SAP, CAD e CAM','SAP ABAP,RFC,SAP GUI Scripting,Navisworks,Tekla,AutoCAD,SDS,MBS,Siemens NX,IFC,NC1 / CAM,Helix Toolkit,Clipper2,DXF'],['Dados e infraestrutura','MySQL,Oracle,SQLite,MongoDB,IIS,Linux,nginx,Git']];
 const nStack=()=>STACK.reduce((a,g)=>a+g[1].split(',').length,0);
-const MODS=[
-['Base comum .NET','Biblioteca base, acesso a dados (CRUD), codificação, extensões, componentes WPF e gráficos reutilizados por todos os sistemas.','DLM,DLM.core,DLM.DB,DLM.dbase,DLM.Dbases.Backup,DLM.encoder,DLM.Key,DLM.Extensions,DLM.DatagridExtensions,DLM.excel,DLM.Icones,DLM.LiveCharts,DLM.wpf,DLLS,_Raiz_Global,Excel'],
-['Geometria, IFC e DXF','Bibliotecas próprias de IFC, DXF e operações geométricas (Clipper2), pré-visualizador universal e editor/visualizador de IFC na web.','DLM.IFCEngine,DLM.NetDxf,DLM.Geometrics,DLM.Clipper2Lib,DLM.Preview,DLM.Helix,IfcMerge,BIM.Engine,DLM.Web,DLM.viewer.web,DLM.WebAIP-SQLite'],
-['Modelagem de galpões','Lançamento e modelagem paramétrica de estruturas metálicas: pórticos, terças, portões e placas de base, com cálculo e exportação IFC.','Input.Engine,DLM.Input,Frame.Engine,DLM.Frame,Purlin.Engine,DLM.Purlin,DLM.Portao,PlacaBase.Engine,DLM.PlacaBase'],
-['Treliças Medajoist','Geometria 3D, cálculo, desenho DXF 2D/3D e exportação IFC das treliças Medajoist, do legado em C++ à versão atual.','DLM.Medajoist,DLM.MedajoistCalc,DLM.mdj.mdj56,Medajoist.Engine,Medajoist,Medajoist.Legacy,Medajoist_56,Medajoist_Grande,Medajoist_Renner,Medajoist_WPF_55,Medajoist_WPF_56'],
-['CAM e fabricação','Leitura, edição e visualização 3D de arquivos CAM/NC1 de perfis, mais automações de CAD e rotinas Lisp.','DLM.CAM,DLM.CAM.Viewer,CamEngine,DLM.cad,Medabil.Lisps'],
-['SAP e integrações','Conexão com o SAP (SAPFEWSELib, RFC), API do Tekla, bases do TecnoMetal e a integração MBS ⇄ SIE ⇄ SAP.','DLM.sap,DLM.sapgui,Medabil.API.SAP,DLM.TeklaAPI,DLM.TecnoMetal.DBF,DLM.TecnoMetalDecoder,Medabil.SIE,Medabil.SIE.LT,Medabil.SIE.MBS,Medabil.SIE.Terceiros'],
-['Gestão e ERP desktop','Orçamento, custos de obra, DRE e margem, plano mestre de produção, propostas, notas fiscais, montagem e atualização dos sistemas.','DLM.pgo,Medabil.PGO,DLM.pmp,Medabil.PMP,DLM.PropostaComercial,DLM.NotaFiscal,Medabil.NotaFiscal,Medabil.DashBoard,Medabil.Terceiros,Medabil.Montagem.Importador,Medabil.ProjectBuilder,Medabil.Painel_Obras.Cadastro,Medabil.Updater'],
-['Web, APIs e mobile','Aplicações ASP.NET, APIs REST, painel de obras, apontamento mobile e documentação.','Medabil.ASP.NET8,Medabil.Web,Medabil.Web.API8,API_backend,Painel-de-Obras-V2,PME_Mobile,Medabil.documentacao,PastasWEB,Api_NetCore,WEBAPI_MySQL'],
-['IA e mapas','Motor de IA com ponte MCP para modelos GPT e Gemini e georreferenciamento de obras com mapas e rotas.','DLM.IA,DLM.Maps'],
-['Servidor e presença','Painel do servidor, memória do Claude, site pessoal e perfil do GitHub.','painel-dm.dev.br,DLM.cerebro,daniel-app-br,xaotix,xaotix.github.io']];
-const LAB='Laboratório e outros';
-const pad=n=>String(n).padStart(2,'0');
-// ===== paradas do passeio: cada uma tem um totem 3D temático e um card que sai dele =====
-const SEC=[['Início','inicio'],['Sobre','sobre'],['O que faço','faco'],['Projetos','projetos'],['Trajetória','trajetoria'],['Stack','stack'],['Contato','contato']];
+// ===== soluções: o que foi construído de ponta a ponta e quais repositórios compõem cada uma =====
+const SOL=[
+['Fundação .NET','Núcleo compartilhado por todos os sistemas: acesso a bancos (MySQL, Oracle, SQLite, DBF), CRUD genérico, codificação, registro de logs, extensões e componentes WPF (grades, ícones e gráficos).','Cada aplicação referencia estas bibliotecas em vez de copiar código. Uma correção no núcleo chega a todo o ecossistema de uma vez.','DLM,DLM.core,DLM.DB,DLM.dbase,DLM.Dbases.Backup,DLM.encoder,DLM.Key,DLM.Extensions,DLM.DatagridExtensions,DLM.excel,DLM.Icones,DLM.LiveCharts,DLM.wpf,DLLS,_Raiz_Global,Excel'],
+['Geometria, IFC e DXF','Bibliotecas que geram e leem os formatos da engenharia: motor IFC2X3 centralizado, desenho DXF 2D e 3D, operações geométricas com Clipper2 e um controle único de pré-visualização para modelos 3D, PDF e outros arquivos.','O visualizador e editor BIM (IFC e DWG) e a camada web em .NET 8 reaproveitam o mesmo código, então um modelo abre igual no desktop e no navegador.','DLM.IFCEngine,DLM.NetDxf,DLM.Geometrics,DLM.Clipper2Lib,DLM.Preview,DLM.Helix,IfcMerge,BIM.Engine,DLM.Web,DLM.viewer.web,DLM.WebAIP-SQLite'],
+['Modelagem de galpões','Sistema paramétrico para lançar plantas de galpões metálicos: malha de eixos, contorno do edifício (Building Line), cobertura em águas e etapas de montagem.','O lançamento conversa nos dois sentidos com o motor de terças, que calcula e distribui terças, correntes e tirantes nas fachadas. Pórticos, portões e placas de base têm motores próprios, e o resultado sai em 3D, DXF e IFC.','Input.Engine,DLM.Input,Frame.Engine,DLM.Frame,Purlin.Engine,DLM.Purlin,DLM.Portao,PlacaBase.Engine,DLM.PlacaBase'],
+['Treliças Medajoist','Do cadastro ao desenho: geometria 3D paramétrica da treliça Medajoist, cálculo, controles de visualização, desenho DXF 2D e 3D e exportação IFC2X3.','A solução nasceu em C++ e hoje roda em C# com WPF; as versões anteriores seguem preservadas para consulta e comparação de resultados.','DLM.Medajoist,DLM.MedajoistCalc,DLM.mdj.mdj56,Medajoist.Engine,Medajoist,Medajoist.Legacy,Medajoist_56,Medajoist_Grande,Medajoist_Renner,Medajoist_WPF_55,Medajoist_WPF_56'],
+['CAM e fabricação','Leitura, edição e visualização 3D de arquivos CAM/NC1 de perfis metálicos: perfis, furos, contornos e operações de recorte.','A biblioteca de CAM alimenta o visualizador 3D, o sistema integrado de engenharia, o PGO e os plugins de fabricação, ligando o projeto ao chão de fábrica. Automações de CAD e rotinas Lisp completam o ciclo.','DLM.CAM,DLM.CAM.Viewer,CamEngine,DLM.cad,Medabil.Lisps'],
+['Integração SAP e engenharia','Plataforma integrada de engenharia (SIE): conecta AutoCAD, TecnoMetal, SDS, Tekla, MBS e SAP, gera listas técnicas, padroniza peças e organiza o conhecimento técnico.','A conexão com o SAP usa SAPFEWSELib e RFC; uma API em .NET expõe o ERP para outros sistemas e conversores levam os dados do MBS e de relatórios de engenharia para o SIE e o SAP.','DLM.sap,DLM.sapgui,Medabil.API.SAP,DLM.TeklaAPI,DLM.TecnoMetal.DBF,DLM.TecnoMetalDecoder,Medabil.SIE,Medabil.SIE.LT,Medabil.SIE.MBS,Medabil.SIE.Terceiros'],
+['Gestão e ERP desktop','PGO (orçamento, custos de obra, DRE e margem), PMP (plano mestre de produção), proposta técnica e comercial gerada em Word a partir dos modelos oficiais, notas fiscais, painel de indicadores e gestão de cargas de montagem.','Os sistemas compartilham a mesma base e o mesmo cadastro de obras, e um atualizador por servidor de arquivos garante que cada usuário abra sempre a versão correta.','DLM.pgo,Medabil.PGO,DLM.pmp,Medabil.PMP,DLM.PropostaComercial,DLM.NotaFiscal,Medabil.NotaFiscal,Medabil.DashBoard,Medabil.Terceiros,Medabil.Montagem.Importador,Medabil.ProjectBuilder,Medabil.Painel_Obras.Cadastro,Medabil.Updater'],
+['Web, APIs e mobile','Cadastro e apontamento de obras no navegador, APIs REST em .NET Core, painel de obras e o PME, aplicativo para programação e apontamento de projetos de engenharia.','Os front-ends em JavaScript e React falam com APIs .NET e usam os mesmos bancos do desktop; a documentação técnica fica publicada para a equipe.','Medabil.ASP.NET8,Medabil.Web,Medabil.Web.API8,API_backend,Painel-de-Obras-V2,PME_Mobile,Medabil.documentacao,PastasWEB,Api_NetCore,WEBAPI_MySQL'],
+['IA e mapas','Motor de IA com ponte MCP que conecta modelos GPT, Gemini, Claude e Ollama aos sistemas, usando visões pré-agregadas e compactas para gastar poucos tokens. Inclui mapas, georreferenciamento de obras e cálculo de rotas.','Qualquer aplicação do ecossistema referencia a biblioteca e ganha um assistente que consulta os dados reais do sistema.','DLM.IA,DLM.Maps'],
+['Servidor e presença','Painel de controle do servidor em Python (monitoramento e automações), memória do assistente de código, este site 3D e o perfil do GitHub.','Tudo fica versionado no GitHub, com cópias de segurança diárias e publicação automatizada.','painel-dm.dev.br,DLM.cerebro,daniel-app-br,xaotix,xaotix.github.io'],
+['Laboratório e estudos','Provas de conceito e estudos: React Native com Firebase, IoT com Edge, Fog e Nuvem, visão computacional com OpenCV, Assembly MASM, padrões de projeto, paralelismo e APIs com MySQL e MongoDB.','É onde testo ideias novas antes de levá-las para as soluções em produção.',null]];
+const FACX=['Na prática, a lista técnica gerada no sistema de projeto vai para o SAP e os dados do ERP voltam para o projeto, sem digitação manual.','Na prática, o engenheiro define malha e contorno e o sistema lança pórticos, terças e tirantes, calcula e gera DXF e IFC.','Na prática, o arquivo NC1 de uma peça abre em 3D para conferir furos e contornos antes de ir para a máquina.','Na prática, orçamento, plano de produção e propostas vivem num só ecossistema que compartilha cadastros e regras.','Na prática, apontamentos e cadastros de obra são feitos pelo navegador ou pelo celular, e o editor de IFC abre modelos sem instalar nada.','Na prática, modelo e administro os bancos que alimentam os sistemas, incluindo integrações legadas em DBF.','Na prática, o assistente consulta dados compactos do próprio sistema e responde ou executa rotinas gastando poucos tokens.','Na prática, mantenho servidores Windows com IIS e Linux com nginx, painel próprio, backups e serviços agendados.'];
+const STX=['C# e VB para os sistemas desktop e web, ABAP para o SAP, C++ e Assembly para baixo nível e estudos, JavaScript e TypeScript no front-end, Python e PowerShell na automação e SQL nos dados.','.NET Framework e .NET 8+ com WPF, WinForms e ASP.NET; React e React Native para web e mobile; Firebase, OpenCV e modelos de IA conectados por MCP.','O elo entre engenharia e fábrica: scripts e RFC no SAP, APIs do Tekla, SDS, AutoCAD e Navisworks e os formatos IFC, DXF e NC1.','MySQL, Oracle, SQLite e MongoDB para guardar os dados; IIS, Linux e nginx para publicar; Git para versionar tudo.'];
+// ===== paradas do passeio: cada uma tem um totem 3D temático e um card que nasce dele =====
+const SEC=[['Início','inicio'],['Sobre','sobre'],['O que faço','faco'],['Soluções','solucoes'],['Trajetória','trajetoria'],['Stack','stack'],['Contato','contato']];
 const FX=[['sap','ABAP,RFC,SAPFEWSELib,Tekla,SDS,TecnoMetal'],['truss','Pórticos,Terças,Treliças,DXF,IFC'],['gear','CNC,NC1,Perfis,Furos,Contornos'],['monitor','C#,WPF,WinForms,.NET'],['globe','ASP.NET,React,React Native,REST,IFC web'],['discs','MySQL,Oracle,SQLite,MongoDB,DBF'],['neural','MCP,GPT,Gemini,Automação'],['rack','IIS,nginx,Linux,Windows Server']];
 const MX=['cubes','ibeam','shed','truss','gear','sap','bars','globe','neural','rack','flask'];
 const LINKS=[['LinkedIn','https://br.linkedin.com/in/xaotix'],['GitHub','https://github.com/xaotix']];
 function modules(){const used=new Set();
- const mods=MODS.map(m=>[m[0],m[1],m[2].split(',').map(n=>{const r=REPOS.find(x=>x.n.toLowerCase()===n.toLowerCase());if(r)used.add(r.n);return r;}).filter(Boolean)]);
- mods.push([LAB,'Estudos, exemplos de padrões de projeto, React Native, IoT, OpenCV, Assembly e projetos pessoais.',REPOS.filter(r=>!used.has(r.n))]);return mods;}
+ const mods=SOL.map(m=>[m[0],m[1],m[3]?m[3].split(',').map(n=>{const r=REPOS.find(x=>x.n.toLowerCase()===n.toLowerCase());if(r)used.add(r.n);return r;}).filter(Boolean):null,m[2]]);
+ const rest=REPOS.filter(r=>!used.has(r.n));mods.forEach(m=>{if(!m[2])m[2]=rest;});return mods;}
 const STOPS=[];
-STOPS.push({sec:0,t:'Daniel L.M. · DLM Software',sub:'engenharia + software',sc:['glyph','DLM'],b:()=>[{big:'Eu transformo processos de engenharia em software.'},{p:'Sou Daniel, desenvolvedor para a indústria da construção civil. Conecto o SAP aos sistemas de projeto, crio plugins para modelagem 3D e automatizo o que antes era manual.'},{stats:[[anos(MED)+'+','anos de Medabil'],[anos(COD)+'+','anos de código'],[REPOS.length||'100+','repositórios'],['ABAP · C#','SAP e .NET']]},{hint:'Role, use ← → ou arraste para caminhar pelo galpão'},{btns:LINKS.slice().reverse()}]});
+STOPS.push({sec:0,t:'Daniel Lins Maciel',sub:'DLM Software · engenharia + software',sc:['glyph','DLM'],b:()=>[{big:'Eu transformo processos de engenharia em software.'},{p:'Sou desenvolvedor para a indústria da construção civil. Conecto o SAP aos sistemas de projeto, crio plugins para modelagem 3D e automatizo o que antes era manual.'},{stats:[[anos(MED)+'+','anos de Medabil'],[anos(COD)+'+','anos de código'],[REPOS.length||'100+','repositórios'],['ABAP · C#','SAP e .NET']]},{hint:'Use ← → ou arraste para caminhar pelo galpão'}]});
 STOPS.push({sec:1,t:'Sobre',sub:'Entusiasta da computação, de projetista de estruturas metálicas a desenvolvedor.',sc:['glyph','</>'],b:()=>[{p:'Sou apaixonado por computação desde cedo: comecei a programar aos 15 anos e já são mais de '+anos(COD)+' anos de experiência. Em 2008 entrei na Medabil modelando prédios em estrutura metálica e, em 2013, migrei para o desenvolvimento, levando comigo o conhecimento do processo real, da modelagem à fabricação.'},{p:'Hoje crio sistemas desktop, web e mobile, integro o ERP SAP a vários sistemas e desenvolvo motores de modelagem, cálculo e automação para a engenharia ficar mais rápida, padronizada e confiável.'},{stats:[[anos(MED)+'+','anos de Medabil'],[anos(COD)+'+','anos escrevendo código'],['ABAP','SAP certificado'],['C#','.NET desktop e web']]}]});
-FACO.forEach((f,i)=>STOPS.push({sec:2,t:f[1],sub:'O que faço · '+(i+1)+' de '+FACO.length,sc:[FX[i][0]],b:()=>[{p:f[2]},{chips:FX[i][1].split(',').map(t=>({t}))}]}));
-MODS.concat([[LAB]]).forEach((m,i)=>STOPS.push({sec:3,t:m[0],sub:()=>'Módulo '+(i+1)+' de '+(MODS.length+1)+(REPOS.length?' · '+modules()[i][2].length+' repositórios':''),sc:[MX[i]],
- b:()=>{const md=modules()[i];return [{p:md[1]},{chips:md[2].slice().sort((a,b)=>b.p.localeCompare(a.p)).map(r=>({t:r.n,url:r.v?null:'https://github.com/xaotix/'+encodeURIComponent(r.n)}))}];}}));
+FACO.forEach((f,i)=>STOPS.push({sec:2,t:f[1],sub:'O que faço · '+(i+1)+' de '+FACO.length,sc:[FX[i][0]],b:()=>[{p:f[2]},{p:FACX[i]},{h:'Tecnologias'},{chips:FX[i][1].split(',').map(t=>({t}))}]}));
+SOL.forEach((m,i)=>STOPS.push({sec:3,t:'Solução: '+m[0],sub:()=>'Solução '+(i+1)+' de '+SOL.length+(REPOS.length?' · '+modules()[i][2].length+' repositórios':''),sc:[MX[i]],
+ b:()=>{const md=modules()[i];return [{p:md[1]},{p:md[3]},{h:'Repositórios que compõem esta solução'},{chips:md[2].slice().sort((a,b)=>b.p.localeCompare(a.p)).map(r=>({t:r.n}))}];}}));
 STOPS.push({sec:4,t:'Desenvolvedor de Software · Medabil',sub:()=>mesAno(DEV)+' – atual · '+dur(DEV),sc:['monitor'],b:()=>[{p:'Concebo, desenvolvo e implanto soluções para a indústria, trabalhando com todas as áreas da empresa e treinando os usuários.'},{ul:['Automação de projetos, cálculo estrutural e programas de CNC','Integração SAP e desenvolvimento ABAP','Sistemas desktop, web e mobile, APIs e bancos de dados','Estudos de viabilidade de softwares de mercado']}]});
-STOPS.push({sec:4,t:'Projetista Estrutural · Medabil',sub:()=>mesAno(MED)+' – '+mesAno(DEV)+' · '+dur(MED,DEV),sc:['ibeam'],b:()=>[{p:'Modelagem de projetos de edifícios em estruturas metálicas. Foi aqui que aprendi o processo real, da modelagem à fabricação, base de tudo o que desenvolvo hoje.'}]});
-STOPS.push({sec:4,t:'Entusiasta da computação',sub:()=>'desde os 15 anos · +'+anos(COD)+' anos',sc:['glyph',()=>anos(COD)+'+'],b:()=>[{p:'Comecei a programar cedo, por curiosidade e gosto por resolver problemas. De lá para cá são mais de '+anos(COD)+' anos escrevendo código, entre estudos, projetos pessoais e a vida profissional: de Assembly e C++ a C#/.NET, web, mobile, IoT e IA.'}]});
-[['glyph','C#'],['atom'],['gear'],['discs']].forEach((s,i)=>STOPS.push({sec:5,t:STACK[i][0],sub:'Stack · '+(i+1)+' de '+STACK.length,sc:s,b:()=>[{chips:STACK[i][1].split(',').map(t=>({t}))}]}));
+STOPS.push({sec:4,t:'Projetista Estrutural · Medabil',sub:()=>mesAno(MED)+' – '+mesAno(DEV)+' · '+dur(MED,DEV),sc:['ibeam'],b:()=>[{p:'Modelagem de projetos de edifícios em estruturas metálicas.'},{p:'Foi aqui que aprendi o processo real, da modelagem à fabricação, e esse conhecimento é a base de tudo o que desenvolvo hoje.'}]});
+STOPS.push({sec:4,t:'Entusiasta da computação',sub:()=>'desde os 15 anos · +'+anos(COD)+' anos',sc:['glyph',()=>anos(COD)+'+'],b:()=>[{p:'Comecei a programar cedo, por curiosidade e gosto por resolver problemas.'},{p:'De lá para cá são mais de '+anos(COD)+' anos escrevendo código, entre estudos, projetos pessoais e a vida profissional: de Assembly e C++ a C#/.NET, web, mobile, IoT e IA.'}]});
+[['glyph','C#'],['atom'],['gear'],['discs']].forEach((s,i)=>STOPS.push({sec:5,t:STACK[i][0],sub:'Stack · '+(i+1)+' de '+STACK.length,sc:s,b:()=>[{p:STX[i]},{chips:STACK[i][1].split(',').map(t=>({t}))}]}));
 STOPS.push({sec:6,t:'Contato',sub:'Aberto a conversar sobre automação de engenharia, integração com SAP e desenvolvimento de sistemas.',sc:['beacon'],b:()=>[{p:'Se você tem um processo manual de engenharia que merece virar software, ou precisa ligar o SAP aos sistemas de projeto, me chame.'},{btns:LINKS}]});
 const NS=STOPS.length,FIRST=SEC.map((_,s)=>STOPS.findIndex(x=>x.sec===s));
 // ===== interface (índice flutuante, controles, repositórios) =====
 const api={goto:()=>{},step:()=>{},repaint:()=>{},cur:0};
 const idx=$('#idx');
 idx.innerHTML='<h5>ÍNDICE</h5>'+SEC.map((s,k)=>{const l=STOPS.map((x,i)=>x.sec===k?i:-1).filter(i=>i>=0);
- return `<button class="ix" style="--k:${k}" data-s="${k}" title="${s[0]}"><span>${s[0]}</span><i>${pad(k+1)}</i></button>`+(l.length>1?`<div class="sub">${l.map(i=>`<button class="st" data-i="${i}">${esc(STOPS[i].t)}</button>`).join('')}</div>`:'');}).join('');
+ return `<button class="ix" style="--k:${k}" data-s="${k}" title="${s[0]}"><span>${s[0]}</span><i>${pad(k+1)}</i></button>`+(l.length>1?`<div class="sub">${l.map(i=>`<button class="st" data-i="${i}">${esc(STOPS[i].t.replace('Solução: ',''))}</button>`).join('')}</div>`:'');}).join('');
 idx.onclick=e=>{const a=e.target.closest('.ix'),b=e.target.closest('.st');if(a)api.goto(FIRST[+a.dataset.s]);else if(b)api.goto(+b.dataset.i);};
-$('#pv').onclick=()=>api.step(-1);$('#nx').onclick=()=>api.step(1);
+$('#pv').onclick=()=>api.step(1);$('#nx').onclick=()=>api.step(-1);$('#ct3d').onclick=()=>api.goto(NS-1);
 function setCur(i){api.cur=i;const s=STOPS[i].sec;
  idx.querySelectorAll('.ix').forEach(b=>b.classList.toggle('on',+b.dataset.s===s));
  idx.querySelectorAll('.st').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
@@ -65,7 +68,7 @@ function setCur(i){api.cur=i;const s=STOPS[i].sec;
  const o=idx.querySelector('.st.on');if(o&&o.scrollIntoView)o.parentElement.scrollTop=Math.max(0,o.offsetTop-60);
  $('#cn').textContent=pad(i+1)+' / '+pad(NS)+' · '+STOPS[i].t;$('#bar').style.width=(i/(NS-1)*100)+'%';
  const k=i-FIRST[s];history.replaceState(null,'',(i===0)?location.pathname:'#'+SEC[s][1]+(k?'-'+k:''));}
-function startStop(){const m=location.hash.match(/^#(\w+?)(?:-(\d+))?$/);if(!m)return 0;const s=SEC.findIndex(x=>x[1]===m[1]);return s<0?0:Math.min(NS-1,FIRST[s]+(+m[2]||0));}
+function startStop(){const m=location.hash.match(/^#(\w+?)(?:-(\d+))?$/);if(!m)return 0;const s=SEC.findIndex(x=>x[1]===(m[1]==='projetos'?'solucoes':m[1]));return s<0?0:Math.min(NS-1,FIRST[s]+(+m[2]||0));}
 fetch('repos.json').then(r=>r.json()).then(j=>{REPOS=j;api.repaint();}).catch(()=>{}).then(live);
 // atualização ao vivo dos repositórios públicos (novos e datas), sem republicar
 function live(){fetch('https://api.github.com/users/xaotix/repos?per_page=100&sort=pushed').then(r=>r.ok?r.json():[]).then(a=>{let ch=false;
@@ -97,11 +100,11 @@ const U={uT:{value:-1}};
 function inject(mat){mat.onBeforeCompile=sh=>{sh.uniforms.uT=U.uT;
  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aP;attribute vec3 aC;uniform float uT;')
  .replace('#include <begin_vertex>',`#include <begin_vertex>
- float k=clamp((uT-aP.x)/aP.y,0.,1.);float h;
- if(k<.78){float u=k/.78;h=1.-u*u;}else{float u=(k-.78)/.22;h=.05*sin(u*3.14159)*(1.-u);}
- vec3 rel=transformed-aC;float an=h*(aP.z-.5)*2.4;float cs=cos(an),sn=sin(an);
- rel.xz=mat2(cs,-sn,sn,cs)*rel.xz;
- transformed=aC+rel+vec3((aP.z-.5)*h*7.,h*(24.+aP.z*10.),(aP.w-.5)*h*7.);
+ float k=clamp((uT-aP.x)/aP.y,0.,1.);float e=1.-pow(1.-k,3.);float h=1.-e;
+ float low=step(aC.y,4.5);
+ vec3 off=low>.5?vec3(0.,-h*13.,0.):vec3((aP.z-.5)*h*6.,h*(11.+aP.z*6.),(aP.w-.5)*h*3.);
+ float an=h*(aP.z-.5)*.5;float cs=cos(an),sn=sin(an);vec3 rel=transformed-aC;rel.xz=mat2(cs,-sn,sn,cs)*rel.xz;
+ transformed=aC+rel+off;
  if(uT<aP.x)transformed=vec3(0.,-900.,0.);`);};
  mat.customProgramCacheKey=()=>'drop';}
 Object.values(MAT).forEach(inject);
@@ -120,7 +123,7 @@ fetch(new URL('./galpao.json',import.meta.url)).then(x=>x.json()).then(j=>{
   const ord={girt:0,purlin:.5,brace:.9,rod:1.2}[g.c]||0;
   const dl=cen.map((c,q)=>g.c==='frame'?Math.max(0,(c[0]+30)/10)*.75+c[1]/12*1.5+rnd[q][0]*.2:1.8+(c[0]+30)/60*3.2+ord+rnd[q][0]*.35);
   const aP=new Float32Array(n*4),aC=new Float32Array(n*3);
-  for(let v=0;v<n;v++){const q=g.pc[v];aP.set([dl[q],1.3,rnd[q][1],rnd[q][2]],v*4);aC.set(cen[q],v*3);}
+  for(let v=0;v<n;v++){const q=g.pc[v];aP.set([dl[q],1.1,rnd[q][1],rnd[q][2]],v*4);aC.set(cen[q],v*3);}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));
   geo.setAttribute('aP',new THREE.BufferAttribute(aP,4));geo.setAttribute('aC',new THREE.BufferAttribute(aC,3));geo.setIndex(g.i);
   const ng=geo.toNonIndexed();ng.computeVertexNormals();
@@ -139,47 +142,50 @@ const GL=['</>','{ }','0x1F','=>','SAP','C#','IFC','()','&&','01','#','ABAP','RF
 for(let i=0;i<44;i++){const s=txtSprite(GL[i%GL.length],i%3?'#7db4ff':'#ffffff',128,64,'bold 34px ui-monospace,Consolas,monospace',.45);
  s.position.set((Math.random()-.5)*58,6+Math.random()*4,(Math.random()-.5)*58);s.scale.set(1.8,.9,1);
  s.userData={y0:s.position.y,ph:Math.random()*6.28,sp:.2+Math.random()*.5};root.add(s);sprites.push(s);}
-// ---- cards 3D: desenhados em canvas, saem do totem e levam links clicáveis ----
-const CARD=()=>port?{W:800,H:1060,w:4.3,h:5.7}:{W:1280,H:880,w:6.6,h:4.55};
+// ---- cards 3D: desenhados em canvas; altura se ajusta ao conteúdo; botões de contato clicáveis ----
+const CARD=()=>port?{W:640,H:830,w:4.3}:{W:1280,H:880,w:6.6};
 let port=false;
 function paintCard(slot,i){const S=STOPS[i],cv=slot.cv,x=cv.getContext('2d'),W=cv.width,H=cv.height;
- const lay=(fs,lim,draw,rects)=>{const m=46,iw=W-2*m,r=v=>Math.round(v*fs);let y=0,cnt=0,over=0;
+ const lay=(fs,lim,draw,rects,HH)=>{const m=port?38:46,iw=W-2*m,r=v=>Math.round(v*fs);let y=0,cnt=0,over=0;
   const F=(sz,w)=>(w||'')+' '+r(sz)+'px Inter,system-ui,sans-serif',MO=sz=>r(sz)+'px ui-monospace,Consolas,monospace',IN='Inter,system-ui,sans-serif';
   const Tx=(s,px,py,f,c,al)=>{if(!draw)return;x.font=f;x.fillStyle=c;x.textAlign=al||'left';x.fillText(s,px,py);};
   const wrap=(s,f,w)=>{x.font=f;const o=[];let ln='';String(s).split(' ').forEach(wd=>{const t=ln?ln+' '+wd:wd;if(x.measureText(t).width>w&&ln){o.push(ln);ln=wd;}else ln=t;});if(ln)o.push(ln);return o;};
-  Tx('SETOR '+pad(S.sec+1)+' · '+pad(i+1)+'/'+pad(NS),m,66,'bold 24px ui-monospace,Consolas,monospace','#ffb703');
-  let tf=port?58:66,tfn=()=>'800 '+tf+'px '+IN;x.font=tfn();while(x.measureText(S.t).width>iw&&tf>28){tf-=3;x.font=tfn();}
-  Tx(S.t,m,66+tf+12,tfn(),'#fff');y=66+tf+12;
-  const sub=typeof S.sub==='function'?S.sub():S.sub;if(sub)wrap(sub,'26px '+IN,iw).forEach(l=>{y+=35;Tx(l,m,y,'26px '+IN,'#9cc4ff');});
-  y+=24;
+  Tx('SETOR '+pad(S.sec+1)+' · '+pad(i+1)+'/'+pad(NS),m,64,'bold 22px ui-monospace,Consolas,monospace','#ffb703');
+  let tf=port?46:62,tfn=()=>'800 '+tf+'px '+IN;x.font=tfn();while(x.measureText(S.t).width>iw&&tf>26){tf-=2;x.font=tfn();}
+  let ty=64+tf+10,tl=[S.t];if(x.measureText(S.t).width>iw){tl=wrap(S.t,tfn(),iw);}
+  tl.forEach((l,k)=>Tx(l,m,ty+k*(tf+6),tfn(),'#fff'));y=ty+(tl.length-1)*(tf+6);
+  const sub=typeof S.sub==='function'?S.sub():S.sub,sf=(port?22:26)+'px '+IN;if(sub)wrap(sub,sf,iw).forEach(l=>{y+=port?30:35;Tx(l,m,y,sf,'#9cc4ff');});
+  y+=22;
   for(const b of S.b()){
-   if(b.big){const f=F(44,'800');wrap(b.big,f,iw).forEach(l=>{y+=r(54);Tx(l,m,y,f,'#fff');});y+=r(14);}
-   if(b.p){const f=F(29);wrap(b.p,f,iw).forEach(l=>{y+=r(41);Tx(l,m,y,f,'#c3d0e2');});y+=r(14);}
-   if(b.hint){y+=r(12);Tx('▸ '+b.hint,m,y+r(22),MO(21),'#ffb703');y+=r(40);}
-   if(b.ul){const f=F(27);b.ul.forEach(u=>{wrap(u,f,iw-34).forEach((l,k)=>{y+=r(38);if(!k)Tx('▸',m,y,f,'#ffb703');Tx(l,m+34,y,f,'#c3d0e2');});y+=r(4);});y+=r(10);}
-   if(b.stats){const n=port?2:4,gap=12,bw=(iw-gap*(n-1))/n,bh=r(96);b.stats.forEach((s,k)=>{const bx=m+(k%n)*(bw+gap),by=y+Math.floor(k/n)*(bh+gap);
-     if(draw){x.fillStyle='#0d1623';x.fillRect(bx,by,bw,bh);x.fillStyle='#ffb703';x.fillRect(bx,by,5,bh);}
-     Tx(String(s[0]),bx+20,by+r(50),F(40,'800'),'#fff');Tx(s[1],bx+20,by+r(80),F(20),'#93a4bb');});y+=Math.ceil(b.stats.length/n)*(bh+gap)+r(6);}
-   if(b.chips){const f=F(23),ch=r(44),px=16;let cx=m,cy=y;x.font=f;let n=0;
-     for(const c of b.chips){if(cnt>=lim){over++;continue;}const lb=c.t+(c.url?' ↗':''),w=Math.ceil(x.measureText(lb).width)+px*2;
-      if(cx+w>m+iw&&cx>m){cx=m;cy+=ch+10;}
-      if(draw){const hv=c.url&&rects.length===slot.hov;x.fillStyle=hv?'#1d3358':'#0d1623';x.fillRect(cx,cy,w,ch);x.lineWidth=2;x.strokeStyle=c.url?'#ffb703':'#2a4166';x.strokeRect(cx+1,cy+1,w-2,ch-2);x.font=f;x.fillStyle=c.url?'#ffe08a':'#dbe7f8';x.textAlign='left';x.fillText(lb,cx+px,cy+ch*.68);}
-      if(c.url)rects.push({x:cx,y:cy,w,h:ch,url:c.url});cx+=w+10;cnt++;n++;}
-     if(over&&draw){x.font=F(22);x.fillStyle='#93a4bb';x.fillText('+'+over+' no GitHub',cx>m+iw-200?m:cx,cx>m+iw-200?cy+ch+r(34):cy+ch*.68);}
-     y=cy+ch+r(over?44:14);}
-   if(b.btns){let cx=m,cy=y;const f=F(30,'700'),bh=r(66);x.font=f;for(const [t,u] of b.btns){const w=Math.ceil(x.measureText(t).width)+r(74);
-      if(cx+w>m+iw&&cx>m){cx=m;cy+=bh+16;}
+   if(b.big){const f=F(42,'800');wrap(b.big,f,iw).forEach(l=>{y+=r(52);Tx(l,m,y,f,'#fff');});y+=r(12);}
+   if(b.p){const f=F(28);wrap(b.p,f,iw).forEach(l=>{y+=r(39);Tx(l,m,y,f,'#c3d0e2');});y+=r(14);}
+   if(b.h){y+=r(6);Tx(b.h.toUpperCase(),m,y+r(20),MO(18),'#ffb703');y+=r(34);}
+   if(b.hint){y+=r(8);Tx('▸ '+b.hint,m,y+r(22),MO(20),'#ffb703');y+=r(36);}
+   if(b.ul){const f=F(26);b.ul.forEach(u=>{wrap(u,f,iw-32).forEach((l,k)=>{y+=r(36);if(!k)Tx('▸',m,y,f,'#ffb703');Tx(l,m+32,y,f,'#c3d0e2');});y+=r(4);});y+=r(10);}
+   if(b.stats){const n=port?2:4,gap=10,bw=(iw-gap*(n-1))/n,bh=r(88);b.stats.forEach((s,k)=>{const bx2=m+(k%n)*(bw+gap),by=y+Math.floor(k/n)*(bh+gap);
+     if(draw){x.fillStyle='#0d1623';x.fillRect(bx2,by,bw,bh);x.fillStyle='#ffb703';x.fillRect(bx2,by,5,bh);}
+     Tx(String(s[0]),bx2+18,by+r(46),F(38,'800'),'#fff');Tx(s[1],bx2+18,by+r(74),F(19),'#93a4bb');});y+=Math.ceil(b.stats.length/n)*(bh+gap)+r(6);}
+   if(b.chips){const f=F(16),ch=r(29),px=9;let cx=m,cy=y;x.font=f;
+     for(const c of b.chips){if(cnt>=lim){over++;continue;}const w=Math.ceil(x.measureText(c.t).width)+px*2;
+      if(cx+w>m+iw&&cx>m){cx=m;cy+=ch+6;}
+      if(draw){x.fillStyle='#0d1623';x.fillRect(cx,cy,w,ch);x.lineWidth=1.5;x.strokeStyle='#2a4166';x.strokeRect(cx+.75,cy+.75,w-1.5,ch-1.5);x.font=f;x.fillStyle='#cfe0f7';x.textAlign='left';x.fillText(c.t,cx+px,cy+ch*.7);}
+      cx+=w+6;cnt++;}
+     if(over&&draw){x.font=F(16);x.fillStyle='#93a4bb';x.fillText('+'+over+' repositórios',cx+4>m+iw-160?m:cx+4,cx+4>m+iw-160?cy+ch+r(22):cy+ch*.7);}
+     y=cy+ch+r(over?30:12);}
+   if(b.btns){let cx=m,cy=y;const f=F(30,'700'),bh=r(62);x.font=f;for(const [t,u] of b.btns){const w=Math.ceil(x.measureText(t).width)+r(70);
+      if(cx+w>m+iw&&cx>m){cx=m;cy+=bh+14;}
       if(draw){const hv=rects.length===slot.hov;x.fillStyle=hv?'#6aa4ff':'#3b82f6';x.fillRect(cx,cy,w,bh);x.font=f;x.fillStyle='#fff';x.textAlign='center';x.fillText(t+' ↗',cx+w/2,cy+bh*.66);x.textAlign='left';}
-      rects.push({x:cx,y:cy,w,h:bh,url:u});cx+=w+16;}y=cy+bh+r(14);}
+      rects.push({x:cx,y:cy,w,h:bh,url:u});cx+=w+14;}y=cy+bh+r(12);}
   }
   return {y,cnt};};
- let fs=port?1.45:2,lim=1e9,res;
- for(let k=0;k<40;k++){res=lay(fs,lim,false,[]);if(res.y<=H-34)break;if(fs>.62)fs-=.06;else if(res.cnt>0)lim=Math.max(0,res.cnt-2);else break;}
- x.clearRect(0,0,W,H);const cc=26,g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#08111f');g.addColorStop(1,'#0b1d3a');
- x.beginPath();x.moveTo(cc,0);x.lineTo(W,0);x.lineTo(W,H-cc);x.lineTo(W-cc,H);x.lineTo(0,H);x.lineTo(0,cc);x.closePath();x.fillStyle=g;x.fill();x.lineWidth=6;x.strokeStyle='#3b82f6';x.stroke();
- x.fillStyle='rgba(120,170,255,.05)';for(let y=0;y<H;y+=6)x.fillRect(0,y,W,2);
- x.fillStyle='#ffb703';x.fillRect(0,0,W,14);x.fillStyle='#10151c';for(let k=0;k<W;k+=40){x.beginPath();x.moveTo(k+20,0);x.lineTo(k+34,0);x.lineTo(k+14,14);x.lineTo(k,14);x.fill();}
- slot.rects=[];lay(fs,lim,true,slot.rects);slot.tex.needsUpdate=true;slot.i=i;slot.hovDrawn=slot.hov;}
+ let fs=port?1.3:1.55,lim=1e9,res;
+ for(let k=0;k<40;k++){res=lay(fs,lim,false,[]);if(res.y<=H-30)break;if(fs>.6)fs-=.05;else if(res.cnt>0)lim=Math.max(0,res.cnt-3);else break;}
+ const Hc=Math.max(port?300:280,Math.min(H,Math.ceil(res.y+28)));
+ x.clearRect(0,0,W,H);const cc=24,g=x.createLinearGradient(0,0,W,Hc);g.addColorStop(0,'#08111f');g.addColorStop(1,'#0b1d3a');
+ x.beginPath();x.moveTo(cc,0);x.lineTo(W,0);x.lineTo(W,Hc-cc);x.lineTo(W-cc,Hc);x.lineTo(0,Hc);x.lineTo(0,cc);x.closePath();x.fillStyle=g;x.fill();x.lineWidth=5;x.strokeStyle='#3b82f6';x.stroke();
+ x.fillStyle='rgba(120,170,255,.05)';for(let y=0;y<Hc;y+=6)x.fillRect(0,y,W,2);
+ x.fillStyle='#ffb703';x.fillRect(0,0,W,12);x.fillStyle='#10151c';for(let k=0;k<W;k+=36){x.beginPath();x.moveTo(k+18,0);x.lineTo(k+30,0);x.lineTo(k+12,12);x.lineTo(k,12);x.fill();}
+ slot.rects=[];lay(fs,lim,true,slot.rects);slot.hc=Hc;slot.tex.repeat.set(1,Hc/H);slot.tex.offset.set(0,1-Hc/H);slot.tex.needsUpdate=true;slot.i=i;slot.hovDrawn=slot.hov;}
 // ---- esculturas temáticas dos totens ----
 const emi=(c,i=.8)=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:i,metalness:.3,roughness:.35});
 const ctex=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=SRGB(new THREE.CanvasTexture(c));t.anisotropy=4;return t;};
@@ -223,100 +229,132 @@ function sculpt(type,arg){const g=new THREE.Group(),sp={};g.userData.sp=sp;
  case 'beacon':add(new THREE.CylinderGeometry(.06,.12,2,8),M(0x8ea6c6,.7,.35),0,-.2,0);add(new THREE.SphereGeometry(.2,12,10),emi(0xffb703,1.2),0,.9,0);sp.rings=[0,1,2].map(i=>{const t=add(new THREE.TorusGeometry(1,.025,6,48),emi(0xffb703,1),0,.9,0);t.rotation.x=Math.PI/2;return t;});break;
  }return g;}
 // ---- totens ----
-const stopRows=[];
-// 5 fileiras em 3 vãos entre as colunas do galpão: totem e card ficam sempre entre colunas (x = 10k+2 / 10k+8), nada na frente
 const ROWSZ=[[-20,1,1],[-20,-1,-1],[0,1,1],[0,-1,-1],[20,1,1]];
 function stopPos(i){const r=Math.min(4,Math.floor(i/6)),c=i-r*6,R=ROWSZ[r],w=R[2];return {x:w>0?-28+10*c:28-10*c,z:R[0]+R[1]*7.4,w,f:R[1]};}
-const tot=[],cards=[],click=[];
+const tot=[],cd=[],click=[],btns=[];
 const hitM=new THREE.MeshBasicMaterial({visible:false});
 const poolSlots=[];
-const cardGeo=()=>{const c=CARD();return new THREE.PlaneGeometry(c.w,c.h);};
-let cGeo=cardGeo(),eGeo=new THREE.EdgesGeometry(cGeo);
-const beamPts=[V(),V()];
+const glowTex=ctex(64,64,(x)=>{const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,240,180,1)');g.addColorStop(.35,'rgba(255,183,3,.7)');g.addColorStop(1,'rgba(255,183,3,0)');x.fillStyle=g;x.fillRect(0,0,64,64);});
+const slabM=M(0x0e1a2e,.6,.4);
 STOPS.forEach((S,i)=>{const P=stopPos(i),g=new THREE.Group();g.position.set(P.x,0,P.z);g.rotation.y=P.f>0?Math.PI:0;
  const base=new THREE.Mesh(bx,M(0x0e1520,.5,.5));base.scale.set(2.4,.26,2.4);base.position.y=.13;g.add(base);
  const hm=new THREE.Mesh(new THREE.PlaneGeometry(2.4,.26),new THREE.MeshBasicMaterial({map:hz}));hm.position.set(0,.13,1.21);g.add(hm);
  const col=new THREE.Mesh(IBV,M(0x8ea6c6,.7,.35));col.scale.y=.56;col.position.y=.26;g.add(col);
+ const bt=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.08,20),emi(0xffb703,.7));bt.rotation.x=Math.PI/2;bt.position.set(0,1.45,.5);g.add(bt);
+ const br=new THREE.Mesh(new THREE.TorusGeometry(.2,.02,6,24),emi(0xffffff,.6));br.position.set(0,1.45,.54);g.add(br);
  const pl=new THREE.Mesh(bx,M(0x0e1520,.5,.5));pl.scale.set(1.7,.12,1.7);pl.position.y=2.2;g.add(pl);
  const edge=new THREE.LineSegments(new THREE.EdgesGeometry(bx),new THREE.LineBasicMaterial({color:0xffb703}));edge.scale.set(1.7,.12,1.7);edge.position.y=2.2;g.add(edge);
  const ringM=emi(0x2f7bff,1.2),ring=new THREE.Mesh(new THREE.TorusGeometry(1.9,.045,8,48),ringM);ring.rotation.x=Math.PI/2;ring.position.y=.04;g.add(ring);
  const sc3=sculpt(S.sc[0],S.sc[1]);sc3.position.y=3.5;g.add(sc3);
- const lb=txtSprite(pad(i+1)+' · '+S.t.replace(/ · .*/,''),'#ffffff',640,96,'bold 40px ui-monospace,Consolas,monospace');lb.scale.set(3.6,.54,1);lb.position.y=5.4;g.add(lb);
+ const lb=txtSprite(pad(i+1)+' · '+S.t.replace(/ · .*/,'').replace('Solução: ',''),'#ffffff',640,96,'bold 40px ui-monospace,Consolas,monospace');lb.scale.set(3.6,.54,1);lb.position.y=5.4;g.add(lb);
  const hit=new THREE.Mesh(bx,hitM);hit.scale.set(2.6,5.4,2.6);hit.position.y=2.7;g.add(hit);
- g.userData={go:i,sc3,ringM,lb,P};g.scale.setScalar(.001);root.add(g);tot.push(g);click.push(g);
- const cm=new THREE.MeshBasicMaterial({transparent:true,toneMapped:false,depthWrite:false,opacity:0}),card=new THREE.Mesh(cGeo,cm);card.renderOrder=5;card.visible=false;
- const fr=new THREE.LineSegments(eGeo,new THREE.LineBasicMaterial({color:0xffb703,transparent:true}));card.add(fr);card.userData={i,fr,P,cm};
+ g.userData={go:i,sc3,ringM,lb,P,bt};g.scale.setScalar(.001);root.add(g);tot.push(g);click.push(g);btns.push(bt);
+ // card: laje 3D + face com texto + orbe de nascimento + feixe até o totem
+ const cm=new THREE.MeshBasicMaterial({transparent:true,toneMapped:false,depthWrite:false,opacity:0}),grp=new THREE.Group();
+ const plane=new THREE.Mesh(new THREE.PlaneGeometry(1,1),cm);plane.position.z=.07;plane.renderOrder=6;
+ const slab=new THREE.Mesh(bx,slabM);const edges=new THREE.LineSegments(new THREE.EdgesGeometry(bx),new THREE.LineBasicMaterial({color:0xffb703,transparent:true}));
+ const orb=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));orb.visible=false;
+ grp.add(slab,edges,plane);grp.visible=false;
  const bm=new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(),V()]),new THREE.LineBasicMaterial({color:0xffb703,transparent:true,opacity:0}));bm.frustumCulled=false;
- root.add(card,bm);card.userData.beam=bm;cards.push(card);});
-for(let k=0;k<4;k++)poolSlots.push({cv:document.createElement('canvas'),i:-1,hov:-1,rects:[],tex:null});
-function setMode(){const c=CARD();poolSlots.forEach(s=>{s.cv.width=c.W;s.cv.height=c.H;if(s.tex)s.tex.dispose();s.tex=SRGB(new THREE.CanvasTexture(s.cv));s.tex.anisotropy=8;s.i=-1;});
- cGeo.dispose();cGeo=cardGeo();eGeo=new THREE.EdgesGeometry(cGeo);cards.forEach(cd=>{cd.geometry=cGeo;cd.userData.fr.geometry=eGeo;cd.userData.cm.map=null;cd.userData.cm.needsUpdate=true;});}
-// ---- caminho da câmera (curva por todas as paradas) e setas no chão ----
-let camC,camL,camQ=[];const chev=new THREE.InstancedMesh((()=>{const s=new THREE.Shape();[[0,-.4],[1,-.4],[1,-.85],[2.1,0],[1,.85],[1,.4],[0,.4]].forEach((p,i)=>i?s.lineTo(...p):s.moveTo(...p));const gg=new THREE.ShapeGeometry(s);gg.translate(-1.05,0,0);gg.rotateX(-Math.PI/2);return gg;})(),new THREE.MeshBasicMaterial({color:AM,transparent:true,opacity:.5,side:THREE.DoubleSide,depthWrite:false}),NS*3);chev.frustumCulled=false;root.add(chev);
-function buildPath(){const C=[],L=[],c=CARD(),a=cam.aspect,fv=Math.tan(cam.fov*Math.PI/360);
- const D=port?Math.max(8,(c.w+.8)/(2*fv*a)):Math.max(7.4,8.6/(2*fv*a));
- camQ=[];const mm=new THREE.Matrix4();
- STOPS.forEach((S,i)=>{const P=stopPos(i),kx=P.x+P.w*4,lx=port?kx:P.x+P.w*2.5,cc=V(lx,port?3.5:3.0,P.z-P.f*D),ll=V(lx,3.5,P.z);S.K=V(kx,3.5,P.z);L.push(ll);C.push(cc);mm.lookAt(cc,ll,V(0,1,0));camQ.push(new THREE.Quaternion().setFromRotationMatrix(mm));});
- camC=new THREE.CatmullRomCurve3(C,false,'centripetal');camL=new THREE.CatmullRomCurve3(L,false,'centripetal');
- const m=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3(.55,1,.55),pt=V(),tg=V();let n=0;
- for(let i=0;i<NS-1;i++)[.25,.5,.75].forEach(f=>{const t=(i+f)/(NS-1);camC.getPoint(t,pt);camC.getTangent(t,tg);pt.y=.06;q.setFromAxisAngle(V(0,1,0),Math.atan2(-tg.z,tg.x));m.compose(pt,q,s);chev.setMatrixAt(n++,m);});
- chev.count=n;chev.instanceMatrix.needsUpdate=true;}
-// ---- entrada: roda, teclas, toque ----
+ root.add(grp,orb,bm);cd.push({i,P,grp,plane,slab,edges,orb,bm,cm,origin:V(P.x,1.45,P.z-P.f*.6),k:0});});
+for(let k=0;k<4;k++)poolSlots.push({cv:document.createElement('canvas'),i:-1,hov:-1,rects:[],tex:null,hc:300});
+function setMode(){const c=CARD();poolSlots.forEach(s=>{s.cv.width=c.W;s.cv.height=c.H;if(s.tex)s.tex.dispose();s.tex=SRGB(new THREE.CanvasTexture(s.cv));s.tex.anisotropy=8;s.i=-1;});cd.forEach(d=>{d.cm.map=null;d.cm.needsUpdate=true;});}
+// ---- caminho da câmera (altura dos olhos de um jogador em 1ª pessoa) ----
+let camC,camL,camQ=[];
+function buildPath(){const C=[],L=[],a=cam.aspect,fv=Math.tan(cam.fov*Math.PI/360),c=CARD();
+ const D=port?Math.max(8,(c.w+.5)/(2*fv*a)):Math.max(7.4,8.6/(2*fv*a));camQ=[];const mm=new THREE.Matrix4();
+ STOPS.forEach((S,i)=>{const P=stopPos(i),lx=port?P.x:P.x+P.w*3.3,cc=V(lx,1.7,P.z-P.f*D),ll=V(lx,port?5.2:3.4,P.z);L.push(ll);C.push(cc);mm.lookAt(cc,ll,V(0,1,0));camQ.push(new THREE.Quaternion().setFromRotationMatrix(mm));});
+ camC=new THREE.CatmullRomCurve3(C,false,'centripetal');camL=new THREE.CatmullRomCurve3(L,false,'centripetal');}
+// ---- mão em 1ª pessoa + laser que "clica" no botão do totem ----
+sc.add(cam);
+const hand=new THREE.Group(),skin=M(0xf1f5fb,.3,.5),sleeve=M(0x1b3a6b,.5,.4);
+{const a=new THREE.Mesh(bx,sleeve);a.scale.set(.11,.11,.55);a.position.set(0,0,.3);hand.add(a);const b=new THREE.Mesh(bx,skin);b.scale.set(.13,.075,.15);hand.add(b);
+ const f=new THREE.Mesh(bx,skin);f.scale.set(.03,.03,.16);f.position.set(0,.01,-.14);hand.add(f);const t=new THREE.Mesh(bx,skin);t.scale.set(.03,.03,.08);t.position.set(.075,-.01,-.03);t.rotation.y=-.5;hand.add(t);
+ const tip=new THREE.Mesh(new THREE.SphereGeometry(.022,10,8),emi(0xffb703,1.5));tip.position.set(0,.01,-.225);hand.add(tip);}
+hand.scale.setScalar(.72);cam.add(hand);
+const laser=new THREE.Mesh(bx,new THREE.MeshBasicMaterial({color:0xffcf4d,transparent:true,opacity:.9,fog:false}));laser.visible=false;laser.frustumCulled=false;sc.add(laser);
+const rip=new THREE.Mesh(new THREE.TorusGeometry(.25,.025,6,32),new THREE.MeshBasicMaterial({color:0xffb703,transparent:true,opacity:0,fog:false}));rip.visible=false;sc.add(rip);
+// ---- entrada: ← vai para a esquerda, → para a direita (o passeio sempre avança para a esquerda da tela) ----
 const clamp=v=>Math.max(0,Math.min(NS-1,v));
 let pT=startStop(),p=pT,cur=Math.round(pT),drag=null,acc=0,lastStep=0,accT=0;
 const goto=i=>{pT=clamp(Math.round(i));};
 api.goto=goto;api.step=d=>goto(Math.round(pT)+d);api.repaint=()=>poolSlots.forEach(s=>s.i=-1);
 addEventListener('wheel',e=>{e.preventDefault();const now=performance.now();if(now-accT>250)acc=0;accT=now;let d=e.deltaY||e.deltaX;if(e.deltaMode===1)d*=33;acc+=d;
- if(Math.abs(acc)>50&&now-lastStep>520){api.step(acc>0?1:-1);acc=0;lastStep=now;}},{passive:false});
-addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '){e.preventDefault();api.step(1);}else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();api.step(-1);}else if(k==='Home')goto(0);else if(k==='End')goto(NS-1);});
-const ray=new THREE.Raycaster(),mp=new THREE.Vector2(9,9),tip=$('#tip');let hovLink=null;
+ if(Math.abs(acc)>50&&now-lastStep>480){api.step(acc>0?1:-1);acc=0;lastStep=now;}},{passive:false});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='arrowleft'||k==='a'||k==='arrowup'||k==='w'||k==='pageup'){e.preventDefault();api.step(1);}else if(k==='arrowright'||k==='d'||k==='arrowdown'||k==='s'||k==='pagedown'||k===' '){e.preventDefault();api.step(-1);}else if(k==='home')goto(0);else if(k==='end')goto(NS-1);});
+const ray=new THREE.Raycaster(),mp=new THREE.Vector2(9,9),tip=$('#tip');
 function pickAt(e){mp.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(mp,cam);
- const open=cards.filter(c=>c.visible&&c.userData.k>.7);const ic=ray.intersectObjects(open,false)[0],it=ray.intersectObjects(click,true)[0];
- if(ic&&(!it||ic.distance<it.distance)){const sl=poolSlots.find(s=>s.i===ic.object.userData.i);if(sl){const px=ic.uv.x*sl.cv.width,py=(1-ic.uv.y)*sl.cv.height,k=sl.rects.findIndex(r=>px>=r.x&&px<=r.x+r.w&&py>=r.y&&py<=r.y+r.h);return {slot:sl,k,url:k>=0?sl.rects[k].url:null,card:true};}return {card:true};}
+ const open=cd.filter(d=>d.k>.7).map(d=>d.plane);const ic=ray.intersectObjects(open,false)[0],it=ray.intersectObjects(click,true)[0];
+ if(ic&&(!it||ic.distance<it.distance)){const idx=cd.findIndex(d=>d.plane===ic.object),sl=poolSlots.find(s=>s.i===idx);if(sl){const px=ic.uv.x*sl.cv.width,py=(1-ic.uv.y)*sl.hc,k=sl.rects.findIndex(r=>px>=r.x&&px<=r.x+r.w&&py>=r.y&&py<=r.y+r.h);return {slot:sl,k,url:k>=0?sl.rects[k].url:null,card:true};}return {card:true};}
  if(it){let o=it.object;while(o&&o.userData.go===undefined)o=o.parent;return o?{stop:o.userData.go}:null;}return null;}
-host.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,p0:Math.round(pT),mv:false,pp:pT};});
-addEventListener('pointermove',e=>{if(drag&&e.buttons!==0||drag&&e.pointerType==='touch'){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+host.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,p0:Math.round(pT),mv:false};});
+let mx=0,my=0,smx=0,smy=0;
+addEventListener('pointermove',e=>{if(drag&&(e.buttons!==0||e.pointerType==='touch')){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
   if(!drag.mv&&Math.hypot(dx,dy)>9)drag.mv=true;if(drag.mv){const d=Math.abs(dx)>Math.abs(dy)?dx:dy;pT=clamp(drag.p0-d/300);host.style.cursor='grabbing';}return;}
  if(e.target!==host.querySelector('canvas'))return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(e.pointerType==='touch')return;
- const h=pickAt(e);let tx='',cur_='';if(h&&h.url){tx='abrir ↗ '+h.url.replace('https://','');cur_='pointer';}else if(h&&h.stop!==undefined&&h.stop!==cur){tx=pad(h.stop+1)+' · '+STOPS[h.stop].t+' — ir até lá';cur_='pointer';}
- host.style.cursor=cur_;tip.style.opacity=tx?1:0;if(tx)tip.textContent=tx;tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+16)+'px';
+ const h=pickAt(e);let tx='',cr='';if(h&&h.url){tx='abrir ↗ '+h.url.replace('https://','');cr='pointer';}else if(h&&h.stop!==undefined&&h.stop!==cur){tx=pad(h.stop+1)+' · '+STOPS[h.stop].t+' — ir até lá';cr='pointer';}
+ host.style.cursor=cr;tip.style.opacity=tx?1:0;if(tx)tip.textContent=tx;tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+16)+'px';
  const sl=h&&h.slot;poolSlots.forEach(s=>{const nh=(s===sl)?h.k:-1;if(s.hov!==nh){s.hov=nh;if(s.i>=0)paintCard(s,s.i);}});});
 addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;host.style.cursor='';
  if(d.mv){const dl=pT-d.p0;goto(d.p0+(Math.abs(dl)>.12?Math.sign(dl):0));return;}
  if(e.target!==host.querySelector('canvas'))return;const h=pickAt(e);if(!h)return;if(h.url)window.open(h.url,'_blank','noopener');else if(h.stop!==undefined)goto(h.stop);});
 // ---- laço ----
-let mx=0,my=0,smx=0,smy=0;const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3),sm=t=>t<0?0:t>1?1:t*t*(3-2*t);
-const clk=new THREE.Clock();let last=0,uiShown=false;
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3),sm=t=>t<0?0:t>1?1:t*t*(3-2*t),c01=t=>Math.max(0,Math.min(1,t));
+const clk=new THREE.Clock();let last=0;
 function size(){const w=innerWidth,h=innerHeight,np=w/h<.95;r.setPixelRatio(Math.min(devicePixelRatio,w<820?1.5:1.75));r.setSize(w,h);cam.aspect=w/h;cam.fov=np?58:50;cam.updateProjectionMatrix();
  if(np!==port||!camC){port=np;setMode();}buildPath();}
 size();addEventListener('resize',size);setCur(cur);
-const tmpP=V(),tmpL=V(),qa=new THREE.Quaternion();
+const tmpP=V(),tmpL=V(),qa=new THREE.Quaternion(),bw=V(),tipW=V(),eul=new THREE.Euler(),IDLE=V(.36,-.38,-.74),PT=V(.2,-.26,-.64),lv=V();
+let spd=0,phase=0,armed=false,tArr=0,tClick=-9,clicked=false,ha=0,ext=0;
 (function tick(){requestAnimationFrame(tick);
  const t=clk.getElapsedTime(),dt=Math.min(.1,t-last);last=t;const ta=ready?(reduce?60:t-t0):-1;U.uT.value=ta;
  roofM.opacity=Math.min(.14,Math.max(0,(ta-6)*.08));
  if(ta>6.5)pulses.forEach(q=>{q.visible=true;const u=q.userData;u.t+=u.sp*dt;if(u.t>1){u.t=0;u.l=lines[Math.floor(Math.random()*lines.length)];}q.position.lerpVectors(u.l[0],u.l[1],u.t);});
  sprites.forEach(s=>{const u=s.userData;s.position.y=u.y0+Math.sin(t*u.sp+u.ph)*.8;});
- p+=(pT-p)*(1-Math.exp(-dt*(drag&&drag.mv?16:2.6)));if(reduce)p=pT;
+ // caminhada: acelera, anda rápido e chega parando no totem
+ const dragging=drag&&drag.mv;
+ if(dragging){p+=(pT-p)*(1-Math.exp(-dt*16));spd=Math.abs(pT-p)*3;}
+ else{const d=pT-p;if(Math.abs(d)>1e-3){const tv=Math.min(3.4,Math.max(1.1,Math.abs(d)*5));spd+=(tv-spd)*Math.min(1,dt*7);const st=spd*dt;p=Math.abs(d)<=st?pT:p+Math.sign(d)*st;}else{p=pT;spd=0;}}
+ if(reduce){p=pT;spd=0;}
+ const walking=dragging||Math.abs(pT-p)>.004,arm=!walking&&ready&&ta>4.8;
+ if(arm&&!armed){armed=true;tArr=t;clicked=false;}else if(!arm)armed=false;
+ const since=armed?t-tArr:0,openI=(armed&&since>.55)?Math.round(pT):-1;
+ if(armed&&!clicked&&since>.55){clicked=true;tClick=t;}
  const ci=Math.round(p);if(ci!==cur){cur=ci;setCur(cur);}
- const gate=ready?sm((ta-4.2)/1):0;
  // pool de texturas: só os cards perto da câmera têm textura
- poolSlots.forEach(s=>{if(s.i>=0&&Math.abs(p-s.i)>.9){cards[s.i].userData.cm.map=null;cards[s.i].userData.cm.needsUpdate=true;s.i=-1;}});
- cards.forEach((cd,i)=>{const u=cd.userData,d=Math.abs(p-i),k=sm((.58-d)/.3)*gate;u.k=k;
-  if(d<.75){let sl=poolSlots.find(s=>s.i===i);if(!sl){sl=poolSlots.find(s=>s.i<0);if(sl){sl.hov=-1;paintCard(sl,i);u.cm.map=sl.tex;u.cm.needsUpdate=true;}}}
-  const sl=poolSlots.find(s=>s.i===i);cd.visible=k>.01&&!!sl;if(!cd.visible){u.beam.visible=false;return;}
-  const S=STOPS[i],P=u.P,c=CARD(),top=V(P.x,3.5,P.z),sx=ease(k/.6),sy=ease((k-.25)/.75)+.03;
-  cd.position.lerpVectors(top,S.K,ease(k));cd.rotation.y=P.f>0?Math.PI:0;cd.scale.set(Math.max(.02,sx),Math.max(.02,sy),1);u.cm.opacity=Math.min(1,k*1.4);u.fr.material.opacity=Math.min(1,k*1.4);
-  u.beam.visible=true;const pa=u.beam.geometry.attributes.position;pa.setXYZ(0,P.x,3.5,P.z);pa.setXYZ(1,cd.position.x-P.w*c.w/2*sx,cd.position.y,cd.position.z);pa.needsUpdate=true;u.beam.material.opacity=.8*k;});
- tot.forEach((g,i)=>{const u=g.userData,k=ease((ta-3.6-i*.07)/.7),d=Math.abs(p-i),on=d<.5;g.scale.setScalar(Math.max(.001,k));g.visible=k>0;
-  const q=u.sc3,sp=q.userData.sp;q.rotation.y=sp.sway?Math.sin(t*.6+i)*.5:t*.7+i;q.position.y=3.5+Math.sin(t*1.6+i)*.1+(sp.y?0:0);
+ poolSlots.forEach(s=>{if(s.i>=0&&Math.abs(p-s.i)>.9&&cd[s.i].k<=0){cd[s.i].cm.map=null;cd[s.i].cm.needsUpdate=true;s.i=-1;}});
+ cd.forEach((d,i)=>{d.k=c01(d.k+(i===openI?dt/.95:-dt/.38));
+  if(Math.abs(p-i)<.75||d.k>0){let sl=poolSlots.find(s=>s.i===i);if(!sl&&Math.abs(p-i)<.75){sl=poolSlots.find(s=>s.i<0);if(sl){sl.hov=-1;paintCard(sl,i);d.cm.map=sl.tex;d.cm.needsUpdate=true;}}}
+  const sl=poolSlots.find(s=>s.i===i),k=d.k;
+  if(!sl||k<=.002){d.grp.visible=false;d.orb.visible=false;d.bm.visible=false;return;}
+  const c=CARD(),hh=sl.hc*c.w/c.W,P=d.P,K=port?V(P.x,4.7+hh/2,P.z):V(P.x+P.w*4,3.4,P.z);
+  const ob=ease(k/.28)*(1-ease((k-.3)/.25));d.orb.visible=ob>.01;d.orb.position.copy(d.origin);d.orb.scale.setScalar(.2+1.3*ob);
+  const pk=sm((k-.2)/.8),pe=ease(pk),sx=ease(pk/.5),sy=ease((pk-.25)/.75);
+  d.grp.visible=pk>.01;d.grp.position.lerpVectors(d.origin,K,pe);d.grp.rotation.y=(P.f>0?Math.PI:0)+(1-pe)*1.4*P.w;d.grp.scale.set(Math.max(.001,sx),Math.max(.001,sy),1);
+  d.plane.scale.set(c.w,hh,1);d.slab.scale.set(c.w+.16,hh+.16,.1);d.edges.scale.copy(d.slab.scale);
+  d.cm.opacity=c01(pk*2);d.edges.material.opacity=c01(pk*2);
+  d.bm.visible=true;const pa=d.bm.geometry.attributes.position;pa.setXYZ(0,d.origin.x,d.origin.y,d.origin.z);pa.setXYZ(1,d.grp.position.x,d.grp.position.y,d.grp.position.z);pa.needsUpdate=true;d.bm.material.opacity=.7*Math.min(1,k*3)*(1-pe*.6);});
+ tot.forEach((g,i)=>{const u=g.userData,k=ease((ta-3.6-i*.07)/.7),on=Math.abs(p-i)<.5;g.scale.setScalar(Math.max(.001,k));g.visible=k>0;
+  const q=u.sc3,sp=q.userData.sp;q.rotation.y=sp.sway?Math.sin(t*.6+i)*.5:t*.7+i;q.position.y=3.5+Math.sin(t*1.6+i)*.1;
   if(sp.gear){sp.gear[0].rotation.z=t*.6;sp.gear[1].rotation.z=-t*.6*1.7+.13;}
   if(sp.rings)sp.rings.forEach((m,j)=>{const f=((t*.5+j/3)%1);m.scale.setScalar(.4+f*1.6);m.material.opacity=1-f;m.material.transparent=true;});
   u.ringM.emissive.setHex(on?AM:0x2f7bff);u.ringM.color.setHex(on?AM:0x2f7bff);u.ringM.emissiveIntensity=1+Math.sin(t*3+i)*.3;
-  u.lb.material.opacity=1-cards[i].userData.k*.9;});
- chev.material.opacity=.3+.25*Math.sin(t*3);
+  const flash=(i===cur&&clicked)?c01(1-(t-tClick)/.5):0;u.bt.material.emissiveIntensity=.6+(on&&armed?.5+Math.sin(t*8)*.3:0)+flash*3;
+  u.lb.material.opacity=1-cd[i].k*.9;});
  smx+=(mx-smx)*.05;smy+=(my-smy)*.05;
  const pc=clamp(p),tn=pc/(NS-1),i0=Math.min(NS-2,Math.floor(pc));camC.getPoint(tn,tmpP);camL.getPoint(tn,tmpL);qa.slerpQuaternions(camQ[i0],camQ[i0+1],sm(pc-i0));
  const b=1-ease(ta/5.2);if(ta<0||!ready){tmpP.y+=40;tmpP.z-=30;}else{tmpP.y+=30*b;tmpP.z-=26*b;tmpP.x+=14*b;}
- const mv=Math.min(1,Math.abs(pT-p)*3);cam.position.set(tmpP.x+smx*.5,tmpP.y-smy*.3+Math.sin(t*5)*.03*mv,tmpP.z);if(b>.001||ta<0)cam.lookAt(tmpL);else cam.quaternion.copy(qa);
+ phase+=spd*dt*13;const mv=Math.min(1,spd/1.1);
+ cam.position.set(tmpP.x+smx*.4,tmpP.y-smy*.2+Math.abs(Math.sin(phase))*.07*mv,tmpP.z);
+ if(b>.001||ta<0)cam.lookAt(tmpL);else cam.quaternion.copy(qa);cam.rotateZ(Math.sin(phase)*.006*mv);
+ // mão: balança andando, ergue e aponta o laser no botão do totem, dá o "clique"
+ ha+=((armed?1:0)-ha)*Math.min(1,dt*9);ext+=((armed&&since>.2)?(1-ext):(0-ext))*Math.min(1,dt*(armed?12:16));
+ cam.updateMatrixWorld(true);btns[cur].getWorldPosition(bw);
+ hand.position.lerpVectors(IDLE,PT,ha);hand.position.y+=Math.sin(phase*2)*.012*mv*(1-ha);hand.position.x+=Math.sin(phase)*.01*mv*(1-ha);
+ const tp=clicked?c01(1-(t-tClick)/.2):0;hand.position.z-=Math.sin(tp*Math.PI)*.09;
+ if(ha>.02){lv.copy(bw);cam.worldToLocal(lv);lv.sub(hand.position).normalize();eul.set(Math.asin(lv.y)*ha-.12*(1-ha),Math.atan2(-lv.x,-lv.z)*ha+.25*(1-ha),0,'YXZ');hand.rotation.copy(eul);}else hand.rotation.set(-.12,.25,0);
+ hand.updateMatrixWorld(true);tipW.set(0,.01,-.235);hand.localToWorld(tipW);
+ if(ext>.02&&ha>.5){lv.copy(bw).sub(tipW);const L=lv.length();laser.visible=true;laser.position.copy(tipW).addScaledVector(lv,.5*ext);laser.scale.set(.016*(1+tp*2),.016*(1+tp*2),L*ext);laser.lookAt(bw);laser.material.opacity=.55+.4*Math.sin(t*30);}else laser.visible=false;
+ const rs=(t-tClick)/.8;if(clicked&&rs<1&&rs>=0){rip.visible=true;rip.position.copy(bw);rip.rotation.y=tot[cur].rotation.y;rip.scale.setScalar(1+rs*5);rip.material.opacity=1-rs;}else rip.visible=false;
  r.render(sc,cam);})();
 }
