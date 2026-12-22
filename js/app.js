@@ -41,10 +41,10 @@ function modules(){const used=new Set();
  const mods=SOL.map(m=>[m[0],m[1],m[3]?m[3].split(',').map(n=>{const r=REPOS.find(x=>x.n.toLowerCase()===n.toLowerCase());if(r)used.add(r.n);return r;}).filter(Boolean):null,m[2]]);
  const rest=REPOS.filter(r=>!used.has(r.n));mods.forEach(m=>{if(!m[2])m[2]=rest;});return mods;}
 const STOPS=[];
-STOPS.push({sec:0,t:'Daniel Lins Maciel',sub:'DLM Software · engenharia + software',sc:['dlm'],b:()=>[{big:'Eu transformo processos de engenharia em software.'},{p:'Desenvolvedor para a indústria da construção civil: ligo o SAP aos sistemas de projeto, crio plugins de modelagem 3D e automatizo o que antes era manual.'},{stats:[[anos(MED)+'+','anos de Medabil'],[anos(COD)+'+','anos de código'],[REPOS.length||'100+','repositórios'],['ABAP · C#','SAP e .NET']]},{hint:'Use ← → ou arraste para caminhar pelo galpão'}]});
+STOPS.push({sec:0,t:'Daniel Lins Maciel',sub:'DLM Software · engenharia + software',sc:['dlm'],b:()=>[{big:'Eu transformo processos de engenharia em software.'},{p:'Desenvolvedor para a indústria da construção civil: ligo o SAP aos sistemas de projeto, crio plugins de modelagem 3D e automatizo o que antes era manual.'},{stats:[[anos(MED)+'+','anos de Medabil'],[anos(COD)+'+','anos de código'],['IFC · DXF','modelos e desenhos'],['ABAP · C#','SAP e .NET']]},{hint:'Use ← → ou arraste para caminhar pelo galpão'}]});
 STOPS.push({sec:1,t:'Sobre',sub:'Entusiasta da computação, de projetista de estruturas a desenvolvedor.',sc:['code'],b:()=>[{p:'Programo desde os 15 anos, por curiosidade e gosto de resolver problemas. Entrei na Medabil em 2008 como projetista de estruturas metálicas e, em 2013, passei para o desenvolvimento.'},{p:'Hoje construo sistemas desktop, web e mobile, integro o SAP a vários sistemas e crio motores de cálculo e automação que deixam a engenharia mais rápida e padronizada.'},{p:'Tenho certificação em ABAP e trabalho principalmente com C# e .NET.'}]});
 FACO.forEach((f,i)=>STOPS.push({sec:2,t:f[1],sub:'O que faço · '+(i+1)+' de '+FACO.length,sc:[FX[i][0]],b:()=>[{p:f[2]},{h:'Ferramentas'},{chips:FX[i][1].split(',').map(t=>({t}))}]}));
-SOL.forEach((m,i)=>STOPS.push({sec:3,t:'Solução: '+m[0],sub:()=>'Solução '+(i+1)+' de '+SOL.length+(REPOS.length?' · '+modules()[i][2].length+' repositórios':''),sc:[MX[i]],
+SOL.forEach((m,i)=>STOPS.push({sec:3,t:'Solução: '+m[0],sub:()=>'Solução '+(i+1)+' de '+SOL.length+'',sc:[MX[i]],
  b:()=>{const md=modules()[i];return [{p:md[1]},{p:md[3]},{h:'Repositórios que compõem esta solução'},{chips:md[2].slice().sort((a,b)=>b.p.localeCompare(a.p)).map(r=>({t:r.n}))}];}}));
 STOPS.push({sec:4,t:'Desenvolvedor de Software · Medabil',sub:()=>mesAno(DEV)+' – atual · '+dur(DEV),sc:['monitor'],b:()=>[{p:'Concebo, desenvolvo e implanto soluções para a indústria, trabalhando com todas as áreas da empresa e treinando os usuários.'},{ul:['Automação de projetos, cálculo estrutural e programas de CNC','Integração SAP e desenvolvimento ABAP','Sistemas desktop, web e mobile, APIs e bancos de dados','Estudos de viabilidade de softwares de mercado']}]});
 STOPS.push({sec:4,t:'Projetista Estrutural · Medabil',sub:()=>mesAno(MED)+' – '+mesAno(DEV)+' · '+dur(MED,DEV),sc:['ibeam'],b:()=>[{p:'Modelava edifícios em estrutura metálica. Conhecer o processo de ponta a ponta, do projeto à fábrica, ainda orienta as decisões técnicas dos sistemas que desenvolvo.'}]});
@@ -165,7 +165,7 @@ function paintCard(slot,i){const S=STOPS[i],cv=slot.cv,x=cv.getContext('2d'),W=c
       if(cx+w>m+iw&&cx>m){cx=m;cy+=ch+6;}
       if(draw){x.fillStyle='#0d1623';x.fillRect(cx,cy,w,ch);x.lineWidth=1.5;x.strokeStyle='#2a4166';x.strokeRect(cx+.75,cy+.75,w-1.5,ch-1.5);x.font=f;x.fillStyle='#cfe0f7';x.textAlign='left';x.fillText(c.t,cx+px,cy+ch*.7);}
       cx+=w+6;cnt++;}
-     if(over&&draw){x.font=F(16);x.fillStyle='#93a4bb';x.fillText('+'+over+' repositórios',cx+4>m+iw-160?m:cx+4,cx+4>m+iw-160?cy+ch+r(22):cy+ch*.7);}
+     if(over&&draw){x.font=F(16);x.fillStyle='#93a4bb';x.fillText('+ outros',cx+4>m+iw-160?m:cx+4,cx+4>m+iw-160?cy+ch+r(22):cy+ch*.7);}
      y=cy+ch+r(over?30:12);}
    if(b.btns){let cx=m,cy=y;const f=F(30,'700'),bh=r(62);x.font=f;for(const [t,u] of b.btns){const w=Math.ceil(x.measureText(t).width)+r(70);
       if(cx+w>m+iw&&cx>m){cx=m;cy+=bh+14;}
