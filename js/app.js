@@ -69,7 +69,7 @@ function setCur(i){api.cur=i;const s=STOPS[i].sec;
  $('#cn').textContent=pad(i+1)+' / '+pad(NS)+' · '+STOPS[i].t;$('#bar').style.width=(i/(NS-1)*100)+'%';
  const k=i-FIRST[s];history.replaceState(null,'',(i===0)?location.pathname:'#'+SEC[s][1]+(k?'-'+k:''));}
 function startStop(){const m=location.hash.match(/^#(\w+?)(?:-(\d+))?$/);if(!m)return 0;const s=SEC.findIndex(x=>x[1]===(m[1]==='projetos'?'solucoes':m[1]));return s<0?0:Math.min(NS-1,FIRST[s]+(+m[2]||0));}
-fetch('repos.json').then(r=>r.json()).then(j=>{REPOS=j;api.repaint();}).catch(()=>{}).then(live);
+fetch('repos.json?'+Math.floor(Date.now()/36e5)).then(r=>r.json()).then(j=>{REPOS=j;api.repaint();}).catch(()=>{}).then(live);
 // atualização ao vivo dos repositórios públicos (novos e datas), sem republicar
 function live(){fetch('https://api.github.com/users/xaotix/repos?per_page=100&sort=pushed').then(r=>r.ok?r.json():[]).then(a=>{let ch=false;
  a.forEach(g=>{if(g.fork)return;const o={n:g.name,d:g.description||'',l:g.language||'',c:g.created_at.slice(0,10),p:g.pushed_at.slice(0,10),v:0,f:0,s:g.stargazers_count},i=REPOS.findIndex(r=>r.n===g.name);
@@ -113,7 +113,7 @@ const floor=new THREE.Mesh(new THREE.PlaneGeometry(66,66),M(0x070b11,.25,.85));f
 const grid=new THREE.GridHelper(400,200,0x2f7bff,0x101a28);grid.material.transparent=true;grid.material.opacity=.35;grid.position.y=-.02;sc.add(grid);
 const roofM=new THREE.MeshStandardMaterial({color:0x9fb2c6,metalness:.6,roughness:.4,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false});
 [-1,1].forEach(s=>{const len=Math.hypot(30,1),p=new THREE.Mesh(new THREE.PlaneGeometry(60.6,len),roofM),g=new THREE.Group();p.rotation.x=-Math.PI/2;g.add(p);g.position.set(0,10.85,s*15);g.rotation.x=s*Math.atan2(1,30);root.add(g);});
-fetch(new URL('./galpao.json',import.meta.url)).then(x=>x.json()).then(j=>{
+fetch(new URL('./galpao.json',import.meta.url)+'?2').then(x=>x.json()).then(j=>{
  j.groups.forEach(g=>{
   const n=g.p.length/3,P=g.p.map(v=>v/100),np=Math.max(...g.pc)+1;
   const mn=Array.from({length:np},()=>[1e9,1e9,1e9]),mx=Array.from({length:np},()=>[-1e9,-1e9,-1e9]);
@@ -123,7 +123,7 @@ fetch(new URL('./galpao.json',import.meta.url)).then(x=>x.json()).then(j=>{
   const ord={girt:0,purlin:.5,brace:.9,rod:1.2}[g.c]||0;
   const dl=cen.map((c,q)=>g.c==='frame'?Math.max(0,(c[0]+30)/10)*.75+c[1]/12*1.5+rnd[q][0]*.2:1.8+(c[0]+30)/60*3.2+ord+rnd[q][0]*.35);
   const aP=new Float32Array(n*4),aC=new Float32Array(n*3);
-  for(let v=0;v<n;v++){const q=g.pc[v];aP.set([dl[q],1.1,rnd[q][1],rnd[q][2]],v*4);aC.set(cen[q],v*3);}
+  for(let v=0;v<n;v++){const q=g.pc[v];aP.set([dl[q],1.6,rnd[q][1],rnd[q][2]],v*4);aC.set(cen[q],v*3);}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));
   geo.setAttribute('aP',new THREE.BufferAttribute(aP,4));geo.setAttribute('aC',new THREE.BufferAttribute(aC,3));geo.setIndex(g.i);
   const ng=geo.toNonIndexed();ng.computeVertexNormals();
@@ -251,12 +251,12 @@ STOPS.forEach((S,i)=>{const P=stopPos(i),g=new THREE.Group();g.position.set(P.x,
  g.userData={go:i,sc3,ringM,lb,P,bt};g.scale.setScalar(.001);root.add(g);tot.push(g);click.push(g);btns.push(bt);
  // card: laje 3D + face com texto + orbe de nascimento + feixe até o totem
  const cm=new THREE.MeshBasicMaterial({transparent:true,toneMapped:false,depthWrite:false,opacity:0}),grp=new THREE.Group();
- const plane=new THREE.Mesh(new THREE.PlaneGeometry(1,1),cm);plane.position.z=.07;plane.renderOrder=6;
- const slab=new THREE.Mesh(bx,slabM);const edges=new THREE.LineSegments(new THREE.EdgesGeometry(bx),new THREE.LineBasicMaterial({color:0xffb703,transparent:true}));
+ const plane=new THREE.Mesh(new THREE.PlaneGeometry(1,1),cm);plane.position.z=.01;plane.renderOrder=6;
+ const slab=new THREE.Mesh(bx,M(0x0a1220,.6,.5)),fm=M(0x8ea6c6,.85,.28),tr=emi(0xffb703,.9),fr={t:new THREE.Mesh(bx,fm),b:new THREE.Mesh(bx,fm),l:new THREE.Mesh(bx,fm),r:new THREE.Mesh(bx,fm),it:new THREE.Mesh(bx,tr),ib:new THREE.Mesh(bx,tr),il:new THREE.Mesh(bx,tr),ir:new THREE.Mesh(bx,tr),bolts:[0,1,2,3].map(()=>new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.06,6),M(0xdfe9f7,.8,.3)))};Object.values(fr).forEach(o=>{if(o.length){o.forEach(q=>{q.rotation.x=Math.PI/2;grp.add(q);});}else grp.add(o);});const edges=new THREE.LineSegments(new THREE.EdgesGeometry(bx),new THREE.LineBasicMaterial({color:0xffb703,transparent:true}));
  const orb=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));orb.visible=false;
  grp.add(slab,edges,plane);grp.visible=false;
  const bm=new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(),V()]),new THREE.LineBasicMaterial({color:0xffb703,transparent:true,opacity:0}));bm.frustumCulled=false;
- root.add(grp,orb,bm);cd.push({i,P,grp,plane,slab,edges,orb,bm,cm,origin:V(P.x,1.45,P.z-P.f*.6),k:0});});
+ root.add(grp,orb,bm);cd.push({i,P,grp,plane,slab,edges,fr,orb,bm,cm,origin:V(P.x,1.45,P.z-P.f*.6),k:0});});
 for(let k=0;k<4;k++)poolSlots.push({cv:document.createElement('canvas'),i:-1,hov:-1,rects:[],tex:null,hc:300});
 function setMode(){const c=CARD();poolSlots.forEach(s=>{s.cv.width=c.W;s.cv.height=c.H;if(s.tex)s.tex.dispose();s.tex=SRGB(new THREE.CanvasTexture(s.cv));s.tex.anisotropy=8;s.i=-1;});cd.forEach(d=>{d.cm.map=null;d.cm.needsUpdate=true;});}
 // ---- caminho da câmera (altura dos olhos de um jogador em 1ª pessoa) ----
@@ -271,7 +271,7 @@ const hand=new THREE.Group(),skin=M(0xf1f5fb,.3,.5),sleeve=M(0x1b3a6b,.5,.4);
 {const a=new THREE.Mesh(bx,sleeve);a.scale.set(.11,.11,.55);a.position.set(0,0,.3);hand.add(a);const b=new THREE.Mesh(bx,skin);b.scale.set(.13,.075,.15);hand.add(b);
  const f=new THREE.Mesh(bx,skin);f.scale.set(.03,.03,.16);f.position.set(0,.01,-.14);hand.add(f);const t=new THREE.Mesh(bx,skin);t.scale.set(.03,.03,.08);t.position.set(.075,-.01,-.03);t.rotation.y=-.5;hand.add(t);
  const tip=new THREE.Mesh(new THREE.SphereGeometry(.022,10,8),emi(0xffb703,1.5));tip.position.set(0,.01,-.225);hand.add(tip);}
-hand.scale.setScalar(.72);cam.add(hand);
+hand.scale.setScalar(1);cam.add(hand);const hand2=hand.clone();hand2.scale.set(-1,1,1);cam.add(hand2);
 const laser=new THREE.Mesh(bx,new THREE.MeshBasicMaterial({color:0xffcf4d,transparent:true,opacity:.9,fog:false}));laser.visible=false;laser.frustumCulled=false;sc.add(laser);
 const rip=new THREE.Mesh(new THREE.TorusGeometry(.25,.025,6,32),new THREE.MeshBasicMaterial({color:0xffb703,transparent:true,opacity:0,fog:false}));rip.visible=false;sc.add(rip);
 // ---- entrada: ← vai para a esquerda, → para a direita (o passeio sempre avança para a esquerda da tela) ----
@@ -301,6 +301,7 @@ addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;host.sty
 // ---- laço ----
 const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3),sm=t=>t<0?0:t>1?1:t*t*(3-2*t),c01=t=>Math.max(0,Math.min(1,t));
 const clk=new THREE.Clock();let last=0;
+const skipIntro=()=>{if(ready&&clk.getElapsedTime()-t0<9.6)t0=clk.getElapsedTime()-9.7;};['pointerdown','keydown','wheel'].forEach(ev=>addEventListener(ev,skipIntro,{passive:true}));
 function size(){const w=innerWidth,h=innerHeight,np=w/h<.95;r.setPixelRatio(Math.min(devicePixelRatio,w<820?1.5:1.75));r.setSize(w,h);cam.aspect=w/h;cam.fov=np?58:50;cam.updateProjectionMatrix();
  if(np!==port||!camC){port=np;setMode();}buildPath();}
 size();addEventListener('resize',size);setCur(cur);
@@ -316,7 +317,7 @@ let spd=0,phase=0,armed=false,tArr=0,tClick=-9,clicked=false,ha=0,ext=0;
  if(dragging){p+=(pT-p)*(1-Math.exp(-dt*16));spd=Math.abs(pT-p)*3;}
  else{const d=pT-p;if(Math.abs(d)>1e-3){const tv=Math.min(3.4,Math.max(1.1,Math.abs(d)*5));spd+=(tv-spd)*Math.min(1,dt*7);const st=spd*dt;p=Math.abs(d)<=st?pT:p+Math.sign(d)*st;}else{p=pT;spd=0;}}
  if(reduce){p=pT;spd=0;}
- const walking=dragging||Math.abs(pT-p)>.004,arm=!walking&&ready&&ta>4.8;
+ const walking=dragging||Math.abs(pT-p)>.004,arm=!walking&&ready&&ta>9.6;
  if(arm&&!armed){armed=true;tArr=t;clicked=false;}else if(!arm)armed=false;
  const since=armed?t-tArr:0,openI=(armed&&since>.55)?Math.round(pT):-1;
  if(armed&&!clicked&&since>.55){clicked=true;tClick=t;}
@@ -330,11 +331,16 @@ let spd=0,phase=0,armed=false,tArr=0,tClick=-9,clicked=false,ha=0,ext=0;
   const c=CARD(),hh=sl.hc*c.w/c.W,P=d.P,K=port?V(P.x,4.7+hh/2,P.z):V(P.x+P.w*4,3.4,P.z);
   const ob=ease(k/.28)*(1-ease((k-.3)/.25));d.orb.visible=ob>.01;d.orb.position.copy(d.origin);d.orb.scale.setScalar(.2+1.3*ob);
   const pk=sm((k-.2)/.8),pe=ease(pk),sx=ease(pk/.5),sy=ease((pk-.25)/.75);
-  d.grp.visible=pk>.01;d.grp.position.lerpVectors(d.origin,K,pe);d.grp.rotation.y=(P.f>0?Math.PI:0)+(1-pe)*1.4*P.w;d.grp.scale.set(Math.max(.001,sx),Math.max(.001,sy),1);
-  d.plane.scale.set(c.w,hh,1);d.slab.scale.set(c.w+.16,hh+.16,.1);d.edges.scale.copy(d.slab.scale);
+  d.grp.visible=pk>.01;d.grp.position.lerpVectors(d.origin,K,pe);d.grp.position.y+=Math.sin(t*1.3+i)*.05*pe;d.grp.rotation.y=(P.f>0?Math.PI:0)+(1-pe)*1.4*P.w+Math.sin(t*.9+i)*.035*pe;d.grp.scale.set(Math.max(.001,sx),Math.max(.001,sy),1);
+  const W2=c.w,bd=.22,F=d.fr;d.plane.scale.set(W2,hh,1);d.slab.scale.set(W2+bd*2,hh+bd*2,.1);d.slab.position.z=-.1;d.edges.scale.set(W2+bd*2,hh+bd*2,.34);d.edges.position.z=.02;
+  F.t.scale.set(W2+bd*2,bd,.34);F.t.position.set(0,(hh+bd)/2,.02);F.b.scale.copy(F.t.scale);F.b.position.set(0,-(hh+bd)/2,.02);
+  F.l.scale.set(bd,hh,.34);F.l.position.set(-(W2+bd)/2,0,.02);F.r.scale.copy(F.l.scale);F.r.position.set((W2+bd)/2,0,.02);
+  F.it.scale.set(W2,.045,.05);F.it.position.set(0,hh/2,.16);F.ib.scale.copy(F.it.scale);F.ib.position.set(0,-hh/2,.16);
+  F.il.scale.set(.045,hh,.05);F.il.position.set(-W2/2,0,.16);F.ir.scale.copy(F.il.scale);F.ir.position.set(W2/2,0,.16);
+  F.bolts.forEach((q,j)=>q.position.set((j%2?1:-1)*(W2/2+bd/2),(j<2?1:-1)*(hh/2+bd/2),.2));
   d.cm.opacity=c01(pk*2);d.edges.material.opacity=c01(pk*2);
   d.bm.visible=true;const pa=d.bm.geometry.attributes.position;pa.setXYZ(0,d.origin.x,d.origin.y,d.origin.z);pa.setXYZ(1,d.grp.position.x,d.grp.position.y,d.grp.position.z);pa.needsUpdate=true;d.bm.material.opacity=.7*Math.min(1,k*3)*(1-pe*.6);});
- tot.forEach((g,i)=>{const u=g.userData,k=ease((ta-3.6-i*.07)/.7),on=Math.abs(p-i)<.5;g.scale.setScalar(Math.max(.001,k));g.visible=k>0;
+ tot.forEach((g,i)=>{const u=g.userData,k=ease((ta-5.4-i*.1)/.7),on=Math.abs(p-i)<.5;g.scale.setScalar(Math.max(.001,k));g.visible=k>0;
   const q=u.sc3,sp=q.userData.sp;q.rotation.y=sp.sway?Math.sin(t*.6+i)*.5:t*.7+i;q.position.y=3.5+Math.sin(t*1.6+i)*.1;
   if(sp.gear){sp.gear[0].rotation.z=t*.6;sp.gear[1].rotation.z=-t*.6*1.7+.13;}
   if(sp.rings)sp.rings.forEach((m,j)=>{const f=((t*.5+j/3)%1);m.scale.setScalar(.4+f*1.6);m.material.opacity=1-f;m.material.transparent=true;});
@@ -343,16 +349,19 @@ let spd=0,phase=0,armed=false,tArr=0,tClick=-9,clicked=false,ha=0,ext=0;
   u.lb.material.opacity=1-cd[i].k*.9;});
  smx+=(mx-smx)*.05;smy+=(my-smy)*.05;
  const pc=clamp(p),tn=pc/(NS-1),i0=Math.min(NS-2,Math.floor(pc));camC.getPoint(tn,tmpP);camL.getPoint(tn,tmpL);qa.slerpQuaternions(camQ[i0],camQ[i0+1],sm(pc-i0));
- const b=1-ease(ta/5.2);if(ta<0||!ready){tmpP.y+=40;tmpP.z-=30;}else{tmpP.y+=30*b;tmpP.z-=26*b;tmpP.x+=14*b;}
- phase+=spd*dt*13;const mv=Math.min(1,spd/1.1);
- cam.position.set(tmpP.x+smx*.4,tmpP.y-smy*.2+Math.abs(Math.sin(phase))*.07*mv,tmpP.z);
- if(b>.001||ta<0)cam.lookAt(tmpL);else cam.quaternion.copy(qa);cam.rotateZ(Math.sin(phase)*.006*mv);
+ const b=ready?1-sm(ta/9.4):1,ang=.9+Math.max(0,ta)*.2;
+ tmpP.lerp(V(Math.sin(ang)*50,24,Math.cos(ang)*50),b);tmpL.lerp(V(0,3,0),b);
+ phase+=spd*dt*13;const mv=Math.min(1,spd/1.1);const fvk=(port?58:50)+3.5*mv;if(Math.abs(cam.fov-fvk)>.05){cam.fov+=(fvk-cam.fov)*Math.min(1,dt*8);cam.updateProjectionMatrix();}
+ cam.position.set(tmpP.x+smx*1.1+Math.sin(phase)*.05*mv,tmpP.y-smy*.2+Math.abs(Math.sin(phase))*.11*mv,tmpP.z);
+ if(b>.002||ta<0)cam.lookAt(tmpL);else cam.quaternion.copy(qa);cam.rotateZ(Math.sin(phase)*.012*mv);
  // mão: balança andando, ergue e aponta o laser no botão do totem, dá o "clique"
  ha+=((armed?1:0)-ha)*Math.min(1,dt*9);ext+=((armed&&since>.2)?(1-ext):(0-ext))*Math.min(1,dt*(armed?12:16));
  cam.updateMatrixWorld(true);btns[cur].getWorldPosition(bw);
  hand.position.lerpVectors(IDLE,PT,ha);hand.position.y+=Math.sin(phase*2)*.012*mv*(1-ha);hand.position.x+=Math.sin(phase)*.01*mv*(1-ha);
  const tp=clicked?c01(1-(t-tClick)/.2):0;hand.position.z-=Math.sin(tp*Math.PI)*.09;
  if(ha>.02){lv.copy(bw);cam.worldToLocal(lv);lv.sub(hand.position).normalize();eul.set(Math.asin(lv.y)*ha-.12*(1-ha),Math.atan2(-lv.x,-lv.z)*ha+.25*(1-ha),0,'YXZ');hand.rotation.copy(eul);}else hand.rotation.set(-.12,.25,0);
+ hand2.position.set(-.36+Math.sin(phase)*-.01*mv,-.4+Math.sin(phase*2+1)*.014*mv,-.74);hand2.rotation.set(-.15+Math.sin(phase)*.05*mv,-.25,0);
+ hand2.position.set(-.36-Math.sin(phase)*.01*mv,-.4+Math.sin(phase*2+1)*.014*mv,-.74);hand2.rotation.set(-.15+Math.sin(phase)*.05*mv,.25,0);
  hand.updateMatrixWorld(true);tipW.set(0,.01,-.235);hand.localToWorld(tipW);
  if(ext>.02&&ha>.5){lv.copy(bw).sub(tipW);const L=lv.length();laser.visible=true;laser.position.copy(tipW).addScaledVector(lv,.5*ext);laser.scale.set(.016*(1+tp*2),.016*(1+tp*2),L*ext);laser.lookAt(bw);laser.material.opacity=.55+.4*Math.sin(t*30);}else laser.visible=false;
  const rs=(t-tClick)/.8;if(clicked&&rs<1&&rs>=0){rip.visible=true;rip.position.copy(bw);rip.rotation.y=tot[cur].rotation.y;rip.scale.setScalar(1+rs*5);rip.material.opacity=1-rs;}else rip.visible=false;
